@@ -160,8 +160,7 @@ class SeriesCollection:
         self.sleep = sleep
         self.rename = rename
         self.drop_realtime = drop_realtime
-        if api_key is None:
-            self.api_key = _get_api_key()
+        self.api_key = _get_api_key() if api_key is None else api_key
 
         if isinstance(series_id, str):
             series_id = [series_id]
@@ -174,7 +173,7 @@ class SeriesCollection:
 
             print(f"Requesting series {sid}...")
 
-            series_info = get_series_info(series_id=sid)
+            series_info = get_series_info(series_id=sid, api_key=self.api_key)
             series_df = get_series(series_id=sid, api_key=self.api_key, **kwargs)
             assert isinstance(series_df, pd.DataFrame)  # noqa: S101
 
@@ -260,7 +259,7 @@ class SeriesCollection:
 
             print(f"Requesting series {sid}...")
 
-            info = get_series_info(series_id=sid)
+            info = get_series_info(series_id=sid, api_key=self.api_key)
             df = get_series(series_id=sid, api_key=self.api_key, **kwargs)
             assert isinstance(df, pd.DataFrame)  # noqa: S101
 
